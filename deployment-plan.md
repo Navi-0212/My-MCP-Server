@@ -62,9 +62,10 @@ In the **Settings** tab of your service on Railway:
 1. Locate the **Deploy** section.
 2. Set the **Start Command** to:
    ```bash
-   uvicorn server:app --host 0.0.0.0 --port $PORT
+   python -m uvicorn server:app --host 0.0.0.0 --port $PORT
    ```
    *Note: Railway assigns a dynamic port variable `$PORT` automatically.*
+
 
 ---
 

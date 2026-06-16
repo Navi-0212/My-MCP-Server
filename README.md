@@ -206,5 +206,5 @@ To deploy the server to a serverless platform without committing private JSON cr
 
 ### Start Command (Railway / Render)
 ```bash
-uvicorn server:app --host 0.0.0.0 --port $PORT
+python -m uvicorn server:app --host 0.0.0.0 --port $PORT
 ```
