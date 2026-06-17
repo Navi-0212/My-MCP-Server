@@ -321,5 +321,11 @@ def endpoint_create_email_draft(req: CreateEmailDraftRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 if __name__ == "__main__":
-    # Run the uvicorn server on localhost
-    uvicorn.run("server:app", host="127.0.0.1", port=8000, reload=True)
+    # Run the uvicorn server on dynamic host and port based on env variables
+    port = int(os.environ.get("PORT", 8000))
+    host = "0.0.0.0" if "PORT" in os.environ else "127.0.0.1"
+    reload = False if "PORT" in os.environ else True
+    
+    print(f"Starting Google MCP Server on {host}:{port} (reload={reload})...")
+    uvicorn.run("server:app", host=host, port=port, reload=reload)
+
